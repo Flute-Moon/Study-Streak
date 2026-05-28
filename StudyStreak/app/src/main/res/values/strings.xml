@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyStreak</string>
+
+    <!-- Home -->
+    <string name="greeting">Welcome back</string>
+    <string name="day_streak">day streak</string>
+    <string name="longest_label">Longest: %1$d</string>
+    <string name="due_today_review">due today</string>
+    <string name="total_solved">total solved</string>
+    <string name="search_problems">Search problems or topics…</string>
+    <string name="your_problems">Your problems</string>
+    <string name="add_problem">Add problem</string>
+    <string name="empty_home_title">Add your first problem</string>
+    <string name="empty_home_subtitle">Tap the + button to log a DSA problem you just solved.</string>
+
+    <plurals name="due_label">
+        <item quantity="one">due today</item>
+        <item quantity="other">due today</item>
+    </plurals>
+
+    <!-- Reviews -->
+    <string name="today_label">Today</string>
+    <string name="your_reviews">Your reviews</string>
+    <string name="all_caught_up">All caught up!</string>
+    <string name="all_caught_up_subtitle">No problems are due right now. Come back tomorrow or add a new one.</string>
+    <string name="all_caught_up_subtitle_v2">No reviews are due right now. New problems show up here a day after you add them — that\'s how spaced repetition works.</string>
+    <string name="btn_failed">Failed</string>
+    <string name="btn_hard">Hard</string>
+    <string name="btn_easy">Easy</string>
+    <string name="review_solved_msg">Nice — %1$s scheduled for next review</string>
+    <string name="review_failed_msg">No worries — %1$s reset to tomorrow</string>
+
+    <plurals name="problems_due">
+        <item quantity="one">%1$d problem due</item>
+        <item quantity="other">%1$d problems due</item>
+    </plurals>
+
+    <!-- Add -->
+    <string name="add_problem_title">Add problem</string>
+    <string name="title">Title</string>
+    <string name="title_hint">e.g. Two Sum</string>
+    <string name="url_optional">Link (optional)</string>
+    <string name="url_hint">https://leetcode.com/…</string>
+    <string name="platform">Platform</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="topic">Topic</string>
+    <string name="topic_hint">Arrays / DP / Graphs / …</string>
+    <string name="companies_optional">Companies (optional)</string>
+    <string name="companies_hint">Amazon, Google, Microsoft</string>
+    <string name="notes_optional">Notes (optional)</string>
+    <string name="notes_hint">Approach, edge cases, intuition…</string>
+    <string name="save_problem">Save problem</string>
+    <string name="problem_saved">Problem saved</string>
+
+    <!-- Edit -->
+    <string name="edit">Edit</string>
+    <string name="edit_problem_title">Edit problem</string>
+    <string name="save_changes">Save changes</string>
+    <string name="problem_updated">Changes saved</string>
+
+    <!-- Stats -->
+    <string name="your_progress">Your progress</string>
+    <string name="stats_title">Statistics</string>
+    <string name="current_streak">Current streak</string>
+    <string name="longest_streak">Longest streak</string>
+    <string name="breakdown_by_topic">Breakdown by topic</string>
+    <string name="last_30_days_activity">Last 30 days activity</string>
+    <string name="no_data_yet">No data yet — solve a problem to get started</string>
+    <string name="easy">Easy</string>
+    <string name="medium">Medium</string>
+    <string name="hard">Hard</string>
+    <string name="other">Other</string>
+
+    <!-- Detail -->
+    <string name="problem_detail">Problem details</string>
+    <string name="open_problem">Open problem</string>
+    <string name="spaced_repetition">Spaced repetition</string>
+    <string name="attempts">Attempts</string>
+    <string name="streak">Correct streak</string>
+    <string name="interval">Current interval</string>
+    <string name="ease">Ease factor</string>
+    <string name="first_solved">First solved</string>
+    <string name="last_reviewed">Last reviewed</string>
+    <string name="next_review">Next review</string>
+    <string name="companies">Companies</string>
+    <string name="notes">Notes</string>
+    <string name="no_company_tags">No company tags</string>
+    <string name="no_notes">No notes yet</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_problem">Delete problem?</string>
+    <string name="delete_confirm">This will remove the problem and its review history. This cannot be undone.</string>
+
+    <!-- Item long-press menu -->
+    <string name="action_more">More options</string>
+
+    <!-- Date helpers -->
+    <string name="due_today">Due today</string>
+    <string name="due_tomorrow">Due tomorrow</string>
+    <string name="overdue_yesterday">Overdue since yesterday</string>
+    <string name="due_in_days">Due in %1$d days</string>
+    <string name="overdue_by_days">Overdue %1$d days</string>
+    <string name="days_value">%1$d days</string>
+
+    <!-- Bottom nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_reviews">Reviews</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Notifications -->
+    <string name="reminder_title">Time to review</string>
+    <string name="reminder_message_zero">No problems due — try adding a new one!</string>
+    <string name="reminder_message">You have %1$d problems due for review</string>
+    <string name="channel_reviews">Daily reviews</string>
+    <string name="channel_reviews_desc">Reminders to revise problems on schedule</string>
+
+    <!-- Goal-aware notifications -->
+    <string name="goal_title_morning">Today\'s goal</string>
+    <string name="goal_msg_morning">Aim to solve %1$d problem today. You\'ve got this!</string>
+    <string name="goal_msg_morning_plural">Aim to solve %1$d problems today. You\'ve got this!</string>
+    <string name="goal_title_evening_behind">Still time today</string>
+    <string name="goal_msg_evening_behind">You\'ve solved %1$d / %2$d. Squeeze in one more before bed?</string>
+    <string name="goal_title_done">Goal hit 🎯</string>
+    <string name="goal_msg_done">%1$d / %1$d problems today. Streak going strong!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Goals · Reminders</string>
+
+    <string name="section_daily_goal">Daily goal</string>
+    <string name="daily_goal_hint">How many problems do you want to solve each day?</string>
+    <string name="daily_goal_value">%1$d / day</string>
+    <string name="daily_goal_disabled">Daily goal off</string>
+
+    <string name="section_reminders">Reminders</string>
+    <string name="reminder_morning">Morning nudge</string>
+    <string name="reminder_morning_desc">Daily 9 AM reminder of today\'s goal and pending reviews</string>
+    <string name="reminder_evening">Evening catch-up</string>
+    <string name="reminder_evening_desc">Quiet 8 PM reminder if you\'re behind on the day\'s goal</string>
+
+    <string name="section_about">About</string>
+    <string name="about_offline_blurb">StudyStreak runs entirely on your device. No accounts, no sign-in, no internet required. All your problems and review history live in a local Room database.</string>
+</resources>

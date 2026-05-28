@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#A5B4FC</color>
+    <color name="primary_variant">#C7D2FE</color>
+    <color name="primary_light">#1E1B4B</color>
+    <color name="secondary">#FBBF24</color>
+    <color name="secondary_variant">#F59E0B</color>
+
+    <color name="background">#070B18</color>
+    <color name="surface">#1A2236</color>
+    <color name="divider">#334155</color>
+
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_disabled">#64748B</color>
+
+    <color name="diff_easy">#34D399</color>
+    <color name="diff_medium">#FBBF24</color>
+    <color name="diff_hard">#F87171</color>
+
+    <color name="btn_failed_bg">#3F1D1D</color>
+    <color name="btn_hard_bg">#3F2D14</color>
+
+    <color name="chip_neutral">#312E81</color>
+    <color name="chip_neutral_light">#334155</color>
+
+    <!-- ============== LIQUID GLASS TOKENS (dark) ============== -->
+
+    <!-- Deep aurora — saturated jewel tones for dark mode -->
+    <color name="aurora_a">#FF312E81</color>   <!-- deep indigo -->
+    <color name="aurora_b">#FF581C87</color>   <!-- deep purple -->
+    <color name="aurora_c">#FF064E3B</color>   <!-- deep teal   -->
+    <color name="aurora_d">#FF1E3A8A</color>   <!-- deep blue   -->
+    <color name="aurora_e">#FF0F172A</color>   <!-- slate       -->
+    <color name="aurora_f">#FF7C2D12</color>   <!-- burnt orange-->
+    <color name="aurora_g">#FF7F1D1D</color>   <!-- deep red    -->
+    <color name="aurora_h">#FF1E40AF</color>   <!-- royal blue  -->
+
+    <!-- Glass tones over dark backgrounds: tinted slate at low alpha -->
+    <color name="glass_surface">#992A3447</color>
+    <color name="glass_surface_strong">#CC2A3447</color>
+    <color name="glass_surface_subtle">#5C2A3447</color>
+    <color name="glass_stroke">#33FFFFFF</color>
+    <color name="glass_stroke_subtle">#1AFFFFFF</color>
+    <color name="glass_highlight">#26FFFFFF</color>
+    <color name="glass_shadow">#80000000</color>
+    <color name="glass_field">#992A3447</color>
+
+    <!-- Hero (colored aurora) glass — same in both modes since the hero
+         is always colored even in dark mode -->
+    <color name="hero_glass_surface">#33FFFFFF</color>
+    <color name="hero_glass_stroke">#4DFFFFFF</color>
+    <color name="hero_text">#FFFFFFFF</color>
+    <color name="hero_text_dim">#CCFFFFFF</color>
+    <color name="hero_text_accent">#FFFDE68A</color>
+</resources>

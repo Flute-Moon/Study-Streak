@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HOME aurora mesh — indigo / lilac / sky.
+  Built as a layer-list of soft radial gradient blobs over a base linear
+  gradient to fake a "mesh gradient" without runtime shaders.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Base diagonal gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="@color/aurora_a"
+                android:centerColor="@color/aurora_d"
+                android:endColor="@color/aurora_h"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Top-left soft white halo -->
+    <item
+        android:left="-80dp"
+        android:top="-120dp"
+        android:width="320dp"
+        android:height="320dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="200dp"
+                android:startColor="#80FFFFFF"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- Bottom-right peach blob -->
+    <item
+        android:right="-100dp"
+        android:bottom="-120dp"
+        android:width="280dp"
+        android:height="280dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="180dp"
+                android:startColor="@color/aurora_b"
+                android:endColor="#00FCD5CE" />
+        </shape>
+    </item>
+
+    <!-- Center mint accent -->
+    <item
+        android:left="120dp"
+        android:top="40dp"
+        android:width="200dp"
+        android:height="200dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="140dp"
+                android:startColor="#66C7F9CC"
+                android:endColor="#00C7F9CC" />
+        </shape>
+    </item>
+</layer-list>

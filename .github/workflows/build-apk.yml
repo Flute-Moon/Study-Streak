@@ -1,0 +1,116 @@
+name: Build StudyStreak APK
+
+# Triggered on push to any feat/* branch (so PR builds get an APK), on tag
+# push (for tagged releases), and manually from the Actions tab.
+on:
+  push:
+    branches:
+      - feat/**
+    tags:
+      - 'v*'
+    paths:
+      - 'StudyStreak/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Also create a GitHub Release with the APK attached'
+        required: false
+        default: 'false'
+
+# Opt every JS-based action into Node.js 24 to silence the deprecation
+# warning GitHub fires for actions still pinned to Node.js 20.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write   # needed to create a Release on tag / manual dispatch
+
+jobs:
+  build:
+    name: Build debug + release APKs
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: StudyStreak
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+
+      # We deliberately don't use gradle/actions/setup-gradle's cache —
+      # it has been throwing intermittent 400s from GitHub's cache
+      # service. Roll our own cache via actions/cache, which is
+      # rock-solid. A cache miss just means Gradle downloads deps
+      # fresh; it never fails the build.
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('StudyStreak/**/*.gradle*', 'StudyStreak/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests
+        run: ./gradlew test --stacktrace
+
+      - name: Assemble debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Assemble release APK (unsigned)
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Show APK sizes
+        run: |
+          ls -lh app/build/outputs/apk/debug/*.apk    || true
+          ls -lh app/build/outputs/apk/release/*.apk  || true
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudyStreak-debug
+          path: StudyStreak/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudyStreak-release-unsigned
+          path: StudyStreak/app/build/outputs/apk/release/*.apk
+          if-no-files-found: warn
+          retention-days: 30
+
+      # Auto-attach to a GitHub Release when the workflow runs on a tag
+      # (e.g. `git tag v1.2.0 && git push --tags`) or when manually
+      # dispatched with `release=true`.
+      - name: Create / update GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.release == 'true')
+        uses: softprops/action-gh-release@v2
+        with:
+          # On tag push: use the tag name. On manual dispatch: use a numbered tag.
+          tag_name: "${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('manual-{0}', github.run_number) }}"
+          name: "${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('Manual build {0}', github.run_number) }}"
+          generate_release_notes: true
+          files: |
+            StudyStreak/app/build/outputs/apk/debug/*.apk
+            StudyStreak/app/build/outputs/apk/release/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

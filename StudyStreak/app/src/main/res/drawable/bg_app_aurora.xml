@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Subtle full-window aurora used as the activity-level background so the
+  glass cards in fragments always sit on a softly tinted canvas, even
+  outside the colored hero strip. Much fainter than the hero gradients.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/background" />
+        </shape>
+    </item>
+
+    <item
+        android:left="-120dp"
+        android:top="-120dp"
+        android:width="360dp"
+        android:height="360dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="220dp"
+                android:startColor="#33A5B4FC"
+                android:endColor="#00A5B4FC" />
+        </shape>
+    </item>
+
+    <item
+        android:right="-100dp"
+        android:bottom="-100dp"
+        android:width="320dp"
+        android:height="320dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="200dp"
+                android:startColor="#33FCD5CE"
+                android:endColor="#00FCD5CE" />
+        </shape>
+    </item>
+</layer-list>

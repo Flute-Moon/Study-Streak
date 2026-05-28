@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="primary">#6366F1</color>
+    <color name="primary_variant">#4F46E5</color>
+    <color name="primary_light">#EEF2FF</color>
+    <color name="secondary">#F59E0B</color>
+    <color name="secondary_variant">#D97706</color>
+
+    <!-- Surface / background -->
+    <color name="background">#F2F4FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="divider">#E5E7EB</color>
+
+    <!-- Text -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_disabled">#94A3B8</color>
+
+    <!-- Difficulty -->
+    <color name="diff_easy">#10B981</color>
+    <color name="diff_medium">#F59E0B</color>
+    <color name="diff_hard">#EF4444</color>
+
+    <!-- Tonal button backgrounds -->
+    <color name="btn_failed_bg">#FEE2E2</color>
+    <color name="btn_hard_bg">#FEF3C7</color>
+
+    <!-- Chips -->
+    <color name="chip_neutral">#EEF2FF</color>
+    <color name="chip_neutral_light">#F3F4F6</color>
+
+    <!-- ============== LIQUID GLASS TOKENS (light) ============== -->
+
+    <!-- Aurora palette: soft pastels used by mesh-gradient hero backgrounds -->
+    <color name="aurora_a">#FFA5B4FC</color>   <!-- indigo  -->
+    <color name="aurora_b">#FFFCD5CE</color>   <!-- peach   -->
+    <color name="aurora_c">#FFC7F9CC</color>   <!-- mint    -->
+    <color name="aurora_d">#FFE9D5FF</color>   <!-- lilac   -->
+    <color name="aurora_e">#FFE0F2FE</color>   <!-- sky     -->
+    <color name="aurora_f">#FFFEF3C7</color>   <!-- butter  -->
+    <color name="aurora_g">#FFFCA5A5</color>   <!-- rose    -->
+    <color name="aurora_h">#FF93C5FD</color>   <!-- soft blue -->
+
+    <!-- Glass surface tones (alpha-prefixed RGB).
+         Used as MaterialCardView background to fake "frosted glass" without
+         a real backdrop blur on min-SDK 24. -->
+    <color name="glass_surface">#BAFFFFFF</color>
+    <color name="glass_surface_strong">#E5FFFFFF</color>
+    <color name="glass_surface_subtle">#80FFFFFF</color>
+    <color name="glass_stroke">#80FFFFFF</color>
+    <color name="glass_stroke_subtle">#40FFFFFF</color>
+    <color name="glass_highlight">#80FFFFFF</color>
+    <color name="glass_shadow">#1F000000</color>
+    <color name="glass_field">#CCFFFFFF</color>
+
+    <!-- Glass colors used INSIDE the colored hero (always white-tinted glass) -->
+    <color name="hero_glass_surface">#33FFFFFF</color>
+    <color name="hero_glass_stroke">#4DFFFFFF</color>
+    <color name="hero_text">#FFFFFFFF</color>
+    <color name="hero_text_dim">#CCFFFFFF</color>
+    <color name="hero_text_accent">#FFFDE68A</color>
+</resources>

@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Notebook frame -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,30 h40 a4,4 0 0 1 4,4 v44 a4,4 0 0 1 -4,4 h-40 a4,4 0 0 1 -4,-4 v-44 a4,4 0 0 1 4,-4 z" />
+
+    <!-- Spine -->
+    <path
+        android:fillColor="#A5B4FC"
+        android:pathData="M30,34 v44 a4,4 0 0 0 4,4 h2 v-52 h-2 a4,4 0 0 0 -4,4 z" />
+
+    <!-- Checkmark -->
+    <path
+        android:pathData="M40,58 L50,68 L70,46"
+        android:strokeColor="#6366F1"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Flame -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M70,28 c-2,4 -6,5 -6,10 c0,4 3,7 6,7 c3,0 6,-3 6,-7 c0,-3 -2,-4 -3,-6 c-1,-2 -2,-3 -3,-4 z" />
+</vector>

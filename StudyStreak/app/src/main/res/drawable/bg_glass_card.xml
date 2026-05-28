@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Liquid-glass card background. Used by plain LinearLayouts that want the
+  same look as the Widget.StudyStreak.Card.Glass MaterialCardView style
+  (e.g. inside dialogs or non-Material containers).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- glass fill + 1px stroke -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/glass_surface" />
+            <stroke android:width="1dp" android:color="@color/glass_stroke" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+
+    <!-- soft top highlight -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/glass_highlight"
+                android:endColor="#00FFFFFF"
+                android:type="linear" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+</layer-list>

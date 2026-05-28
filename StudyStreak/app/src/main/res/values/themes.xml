@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.StudyStreak" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/primary_variant</item>
+
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <!-- Edge-to-edge: aurora flows under translucent system bars -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!--
+          true here = DARK status-bar icons (time, battery, signal). Our
+          light-theme aurora is pale (indigo/lilac/sky) so dark icons read
+          clearly. Without this, white icons on light pastels are nearly
+          invisible and *appear* to drift as the aurora colour shifts under
+          them while the user scrolls.
+        -->
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.StudyStreak.MaterialAlertDialog</item>
+
+        <!-- Smoother fragment transitions -->
+        <item name="android:windowAnimationStyle">@style/Animation.StudyStreak.Window</item>
+    </style>
+
+    <!-- Splash theme — same as main but draws the gradient + logo to avoid
+         a flash of background color on cold start -->
+    <style name="Theme.StudyStreak.Splash" parent="Theme.StudyStreak">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+    </style>
+
+    <style name="ThemeOverlay.StudyStreak.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearance">@style/ShapeAppearance.StudyStreak.Dialog</item>
+    </style>
+
+    <style name="ShapeAppearance.StudyStreak.Dialog" parent="">
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="Animation.StudyStreak.Window" parent="@android:style/Animation.Activity">
+        <!-- Defaults are fine for a single-Activity app; this style is here
+             so individual fragments can layer their own transitions cleanly. -->
+    </style>
+
+    <!-- ===================== Liquid-glass component styles ===================== -->
+
+    <!-- Frosted card on a neutral background (e.g. inside a fragment body) -->
+    <style name="Widget.StudyStreak.Card.Glass" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/glass_surface</item>
+        <item name="strokeColor">@color/glass_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">22dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="rippleColor">@color/glass_highlight</item>
+    </style>
+
+    <!-- Same glass but with a soft elevation shadow — used for cards that
+         visually "float" above the aurora mesh -->
+    <style name="Widget.StudyStreak.Card.GlassRaised" parent="Widget.StudyStreak.Card.Glass">
+        <item name="cardElevation">10dp</item>
+    </style>
+
+    <!-- Glass card inside the colored hero (always white-tint regardless of theme) -->
+    <style name="Widget.StudyStreak.Card.HeroGlass" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/hero_glass_surface</item>
+        <item name="strokeColor">@color/hero_glass_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">22dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="rippleColor">@color/glass_highlight</item>
+    </style>
+
+    <!-- Glass text-field container — used by TextInputLayout via
+         boxBackgroundColor for a translucent input look -->
+    <style name="Widget.StudyStreak.TextInputLayout.Glass" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundMode">filled</item>
+        <item name="boxBackgroundColor">@color/glass_field</item>
+        <item name="boxStrokeColor">@color/glass_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+    </style>
+
+    <!-- Frosted button: gradient indigo→purple primary with overlay highlight -->
+    <style name="Widget.StudyStreak.Button.Glass" parent="Widget.Material3.Button">
+        <item name="cornerRadius">18dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Glass chip -->
+    <style name="Widget.StudyStreak.Chip.Glass" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/glass_surface</item>
+        <item name="chipStrokeColor">@color/glass_stroke_subtle</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipMinHeight">28dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+</resources>
